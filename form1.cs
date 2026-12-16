@@ -156,48 +156,48 @@ namespace WinFormsApp1
         }
 
         private void CalcButton_Click(object sender, EventArgs e)
-{
-    // Cast the sender back to a WinForms Button, then retrieve your CalcButton data
-    if (sender is Button clickedUiButton && clickedUiButton.Tag is CalcButton calcBtn)
-    {
-        if (calcBtn.buttonType == ButtonType.symbl)
         {
-            // Add symbol/number to your input list and update the display
-            calcInput.Add(calcBtn.calcInput);
-            answerLine.Text = string.Join("", calcInput);
-        }
-        else if (calcBtn.buttonType == ButtonType.cmd)
-        {
-            // Handle commands ("MODE", "ANS", "DEL", "=")
-            switch (calcBtn.calcInput)
+            // Cast the sender back to a WinForms Button, then retrieve your CalcButton data
+            if (sender is Button clickedUiButton && clickedUiButton.Tag is CalcButton calcBtn)
             {
-                case "DEL":
-                    if (calcInput.Count > 0)
-                    {
-                        calcInput.RemoveAt(calcInput.Count - 1);
-                        answerLine.Text = string.Join("", calcInput);
-                    }
-                    break;
-
-                case "=":
-                    var expr = new Expression(answerLine.Text);
-                    expr.Parameters["[ANS]"] = ansValue;
-                    var result = expr.Evaluate();
-                    answerBox.Text = result;
-                    ansValue = result;
-                    break;
-
-                case "ANS":
-                    calcInput.Add("[ANS]");
+                if (calcBtn.buttonType == ButtonType.symbl)
+                {
+                    // Add symbol/number to your input list and update the display
+                    calcInput.Add(calcBtn.calcInput);
                     answerLine.Text = string.Join("", calcInput);
-                    break;
-
-                case "MODE":
-                    // Toggle Degrees / Radians
-                    break;
+                }
+                else if (calcBtn.buttonType == ButtonType.cmd)
+                {
+                    // Handle commands ("MODE", "ANS", "DEL", "=")
+                    switch (calcBtn.calcInput)
+                    {
+                        case "DEL":
+                            if (calcInput.Count > 0)
+                            {
+                                calcInput.RemoveAt(calcInput.Count - 1);
+                                answerLine.Text = string.Join("", calcInput);
+                            }
+                            break;
+        
+                        case "=":
+                            var expr = new Expression(answerLine.Text);
+                            expr.Parameters["[ANS]"] = ansValue;
+                            var result = expr.Evaluate();
+                            answerBox.Text = result;
+                            ansValue = result;
+                            break;
+        
+                        case "ANS":
+                            calcInput.Add("[ANS]");
+                            answerLine.Text = string.Join("", calcInput);
+                            break;
+        
+                        case "MODE":
+                            // Toggle Degrees / Radians
+                            break;
+                    }
+                }
             }
         }
-    }
-}
     }
 }
