@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using NCalc;
 
-namespace WinFormsApp1
+namespace CalculatorForm
 {
     public enum ButtonType
     {
