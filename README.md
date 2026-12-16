@@ -1,2 +1,0 @@
-# calcApp
-ts
